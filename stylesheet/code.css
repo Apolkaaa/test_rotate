@@ -1,0 +1,62 @@
+/* Контейнер для центрирования */
+.scene {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: black;
+  overflow: hidden;
+}
+
+/* 1. ДЕФЕРЕНТ (Большой круг/контейнер) */
+.outer-orbit {
+  position: relative;
+  width: 500px; /* Диаметр 2R */
+  height: 500px;
+  border: 2px solid rgba(255, 255, 255, 0.5); /* Обводка для визуализации */
+  border-radius: 50%;
+  animation: rotate-main 12s linear infinite; /* T_R = 12s */
+}
+
+/* 2. ЭПИЦИКЛ (Малый круг/контейнер) */
+.inner-epicycle {
+  /* Позиционируем в верхней части Деферента (смещение на R) */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -100%) translateY(-1px); /* -1px для учета обводки */
+
+  width: 166px; /* Диаметр 2r = 166px */
+  height: 166px;
+  border: 2px solid rgba(255, 255, 255, 0.3); /* Обводка для визуализации */
+  border-radius: 50%;
+  animation: rotate-epicycle 4s linear infinite reverse; /* T_r = 4s, 'reverse' для противоположного направления */
+}
+
+/* 3. ТОЧКА */
+.dot {
+  /* Позиционируем в верхней части Эпицикла */
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 10px; /* Заданный размер */
+  height: 10px;
+  background-color: white; /* Полная заливка */
+  border-radius: 50%;
+  box-shadow: 0 0 5px white; /* Эффект свечения */
+}
+
+/* АНИМАЦИИ */
+@keyframes rotate-main {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotate-epicycle {
+  to {
+    transform: rotate(360deg);
+  }
+}
